@@ -1,0 +1,6 @@
+{
+  "name": "Gia Phả Việt",
+  "description": "Hệ thống quản lý gia phả dòng họ hiện đại, tinh tế và đầy đủ tính năng: sơ đồ tương tác, tra cứu sự kiện, ngày giỗ âm lịch, quản lý thành viên.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
