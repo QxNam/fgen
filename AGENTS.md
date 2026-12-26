@@ -19,7 +19,7 @@
 - Keep historical design specifications versioned. Record proposed changes and ask for confirmation rather than silently replacing accepted decisions.
 - Add targeted tests and execute relevant verification. Distinguish local pass, remote CI pass, failures, and blocked steps. Never claim tests or screenshots not run.
 - Update docs/development/progress.md with task ID, status, changes, test evidence, known limits and next steps. Mark Done only after owner acceptance; record dependency blockers.
-- Work on development or a task branch. Do not commit, push, merge, deploy, apply remote migrations, or change GitHub/Supabase settings without explicit owner authorization. Never force-push or delete branches unless specifically authorized.
+- Work on develop or a task branch. Do not commit, push, merge, deploy, apply remote migrations, or change GitHub/Supabase settings without explicit owner authorization. Never force-push or delete branches unless specifically authorized.
 
 ## Engineering baseline
 - Reference runtime Node.js 24.24.0 / npm 11.21.3. Use npm ci from package-lock.json.
@@ -30,3 +30,5 @@
 - Keep secrets server-side, use deny-by-default auth and tenant isolation per design. No service-role or database owner credential in client. Do not log credentials or personal data.
 - The secret check is heuristic only; review changes for private information before publishing.
 - Known UI baseline defects: mobile tree fit and mobile A4 preview controls; see report. Don't conflate them with regressions or fix outside scope.
+
+@RTK.md

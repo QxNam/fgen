@@ -2,9 +2,9 @@ name: FGEN CI
 
 on:
   pull_request:
-    branches: [main, development]
+    branches: [main, develop]
   push:
-    branches: [main, development]
+    branches: [main, develop]
 
 permissions:
   contents: read

@@ -17,4 +17,4 @@ This folder is the repository-local handoff of FGEN Project design and engineeri
 | [development/reports/](development/reports/) | Historical implementation / UI regression reports |
 | [development/ui-baseline/](development/ui-baseline/) | Optional standalone Playwright baseline scripts |
 
-The historical reports refer to patches and files from the original ChatGPT Project. The implementation is now in the development branch, so no patch application is needed on that branch. The screenshot archive is retained in the FGEN Project rather than the public repository; the report and reproducible scripts are included here. Public-safe technical docs only; do not commit personal data, private backup archives or secrets.
+The historical reports refer to patches and files from the original ChatGPT Project. The implementation is now in the develop branch, so no patch application is needed on that branch. The screenshot archive is retained in the FGEN Project rather than the public repository; the report and reproducible scripts are included here. Public-safe technical docs only; do not commit personal data, private backup archives or secrets.

@@ -6,6 +6,9 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { FamilyMember, FamilyEvent, ClanConfig, SpouseRelation } from './types';
 import { INITIAL_MEMBERS, INITIAL_EVENTS, INITIAL_CLAN_CONFIG, DEMO_DATA_VERSION, restoreLegacyDemoDefaults } from './data/sampleData';
+import { formatLegacyIssues, validateLegacyDataset } from './utils/legacyValidation';
+import { LocalRepository } from './utils/localRepository';
+import { getLineageIds } from './utils/lineage';
 import FamilyTreeCanvas from './components/FamilyTreeCanvas';
 import MemberDrawer from './components/MemberDrawer';
 import MemberList from './components/MemberList';
@@ -37,34 +40,16 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<'home' | 'tree' | 'list' | 'events' | 'settings'>('home');
   
   const DATA_VERSION = DEMO_DATA_VERSION;
+  const [repository] = useState(() => new LocalRepository(localStorage, DATA_VERSION));
+  const [initialLegacyState] = useState(() => repository.load(
+    { config: INITIAL_CLAN_CONFIG, members: INITIAL_MEMBERS, events: INITIAL_EVENTS },
+  ));
 
   // Toàn bộ trạng thái dữ liệu (Đọc từ LocalStorage nếu cùng phiên bản dữ liệu, không thì lấy mặc định mới)
-  const [config, setConfig] = useState<ClanConfig>(() => {
-    const version = localStorage.getItem('giapha_data_version');
-    if (version !== DATA_VERSION) {
-      return INITIAL_CLAN_CONFIG;
-    }
-    const saved = localStorage.getItem('giapha_config');
-    return saved ? restoreLegacyDemoDefaults(JSON.parse(saved)) : INITIAL_CLAN_CONFIG;
-  });
-
-  const [members, setMembers] = useState<FamilyMember[]>(() => {
-    const version = localStorage.getItem('giapha_data_version');
-    if (version !== DATA_VERSION) {
-      return INITIAL_MEMBERS;
-    }
-    const saved = localStorage.getItem('giapha_members');
-    return saved ? JSON.parse(saved) : INITIAL_MEMBERS;
-  });
-
-  const [events, setEvents] = useState<FamilyEvent[]>(() => {
-    const version = localStorage.getItem('giapha_data_version');
-    if (version !== DATA_VERSION) {
-      return INITIAL_EVENTS;
-    }
-    const saved = localStorage.getItem('giapha_events');
-    return saved ? JSON.parse(saved) : INITIAL_EVENTS;
-  });
+  const [config, setConfig] = useState<ClanConfig>(() => restoreLegacyDemoDefaults(initialLegacyState.data.config));
+  const [members, setMembers] = useState<FamilyMember[]>(() => initialLegacyState.data.members);
+  const [events, setEvents] = useState<FamilyEvent[]>(() => initialLegacyState.data.events);
+  const [storageWritable, setStorageWritable] = useState(initialLegacyState.writable);
 
   // Hỗ trợ chế độ màu Tối/Sáng (Dark Mode)
   const [isDarkMode, setIsDarkMode] = useState<boolean>(() => {
@@ -98,7 +83,11 @@ export default function App() {
   });
   const [isResizingSidebar, setIsResizingSidebar] = useState<boolean>(false);
   const resizeStateRef = useRef<{ startX: number; startWidth: number; startedCollapsed: boolean } | null>(null);
-  const [storageWarning, setStorageWarning] = useState<string | null>(null);
+  const [storageWarning, setStorageWarning] = useState<string | null>(() =>
+    initialLegacyState.writable
+      ? null
+      : 'Dữ liệu gia phả đã lưu không qua kiểm tra. Chưa có dữ liệu nào bị ghi đè; hãy nạp bản sao lưu hợp lệ hoặc xác nhận khôi phục dữ liệu mẫu.',
+  );
 
   useEffect(() => {
     localStorage.setItem('giapha_sidebar_collapsed', String(isSidebarCollapsed));
@@ -163,22 +152,13 @@ export default function App() {
 
   // Lưu trạng thái vào localStorage mỗi khi có sửa đổi
   useEffect(() => {
-    try {
-      localStorage.setItem('giapha_members', JSON.stringify(members));
+    if (!storageWritable) return;
+    if (repository.save({ config, members, events })) {
       setStorageWarning(null);
-    } catch {
-      setStorageWarning('Dung lượng lưu trữ trình duyệt đã đầy, một số ảnh mới có thể không được lưu sau khi tải lại trang. Nên giảm bớt ảnh hoặc dùng URL ảnh.');
+    } else {
+      setStorageWarning('Không thể lưu bản dữ liệu mới. Bản lưu trước vẫn được giữ để khôi phục.');
     }
-  }, [members]);
-
-  useEffect(() => {
-    localStorage.setItem('giapha_events', JSON.stringify(events));
-  }, [events]);
-
-  useEffect(() => {
-    localStorage.setItem('giapha_data_version', DATA_VERSION);
-    localStorage.setItem('giapha_config', JSON.stringify(config));
-  }, [config]);
+  }, [config, members, events, storageWritable, repository, DATA_VERSION]);
 
   useEffect(() => {
     localStorage.setItem('giapha_darkmode', String(isDarkMode));
@@ -202,42 +182,7 @@ export default function App() {
   }, [headerSearchQuery, members]);
 
   // Thuật toán đệ quy Trực Hệ: Tìm Ancestors (Tổ tiên) & Descendants (Hậu duệ) để tô màu Lineage
-  const highlightedLineage = useMemo(() => {
-    const set = new Set<string>();
-    if (!selectedMemberId) return set;
-    
-    set.add(selectedMemberId);
-
-    // 1. Tìm tổ tiên đi ngược lên (Cha, Mẹ, Ông, Bà...)
-    const findAncestors = (id: string) => {
-      const current = members.find(m => m.id === id);
-      if (!current) return;
-      if (current.fatherId) {
-        set.add(current.fatherId);
-        findAncestors(current.fatherId);
-      }
-      if (current.motherId) {
-        set.add(current.motherId);
-        findAncestors(current.motherId);
-      }
-    };
-    findAncestors(selectedMemberId);
-
-    // 2. Tìm hậu duệ đi xuống (Con cái, Cháu chắt...)
-    const findDescendants = (id: string) => {
-      // Tìm các con trực tiếp của bố hoặc mẹ này
-      const children = members.filter(m => m.fatherId === id || m.motherId === id);
-      children.forEach(c => {
-        if (!set.has(c.id)) {
-          set.add(c.id);
-          findDescendants(c.id);
-        }
-      });
-    };
-    findDescendants(selectedMemberId);
-
-    return set;
-  }, [selectedMemberId, members]);
+  const highlightedLineage = useMemo(() => getLineageIds(selectedMemberId, members), [selectedMemberId, members]);
 
   // Quản lý thành viên hiện đại: Xem chi tiết thành viên
   const activeSelectedMember = useMemo(() => {
@@ -379,21 +324,42 @@ export default function App() {
   };
 
   // Quản trị cài đặt nhập/xuất backup
-  const handleImportData = (newMembers: FamilyMember[], newEvents: FamilyEvent[], newConfig: ClanConfig) => {
+  const handleImportData = (newMembers: FamilyMember[], newEvents: FamilyEvent[], newConfig: ClanConfig): boolean => {
+    const validation = validateLegacyDataset({ members: newMembers, events: newEvents, config: newConfig });
+    if (validation.ok === false) {
+      setStorageWarning(formatLegacyIssues(validation.issues));
+      return false;
+    }
+    const committed = { members: newMembers, events: newEvents, config: restoreLegacyDemoDefaults(newConfig) };
+    if (!repository.save(committed)) {
+      setStorageWarning('Không thể lưu bản nhập. Dữ liệu hiện tại vẫn được giữ nguyên.');
+      return false;
+    }
     setMembers(newMembers);
     setEvents(newEvents);
-    setConfig(restoreLegacyDemoDefaults(newConfig));
+    setConfig(committed.config);
+    setStorageWritable(true);
+    setStorageWarning(null);
     if (newMembers.length > 0) {
       setSelectedMemberId(newMembers[0].id);
     }
+    return true;
   };
 
-  const handleResetToDefault = () => {
+  const handleResetToDefault = (): boolean => {
+    const defaults = { members: INITIAL_MEMBERS, events: INITIAL_EVENTS, config: INITIAL_CLAN_CONFIG };
+    if (!repository.save(defaults)) {
+      setStorageWarning('Không thể lưu dữ liệu mẫu. Dữ liệu hiện tại vẫn được giữ nguyên.');
+      return false;
+    }
     setMembers(INITIAL_MEMBERS);
     setEvents(INITIAL_EVENTS);
     setConfig(INITIAL_CLAN_CONFIG);
+    setStorageWritable(true);
+    setStorageWarning(null);
     setSelectedMemberId(INITIAL_MEMBERS[0].id);
     setActiveTab('tree');
+    return true;
   };
 
   // Tìm nhanh và bay đến vị trí trên sơ đồ
@@ -973,7 +939,18 @@ export default function App() {
           {activeTab === 'settings' && (
             <SettingsTab
               config={config}
-              onUpdateConfig={(newConfig) => setConfig(newConfig)}
+              onUpdateConfig={(newConfig) => {
+                const validation = validateLegacyDataset({ config: newConfig, members, events });
+                if (validation.ok === false) {
+                  setStorageWarning(formatLegacyIssues(validation.issues));
+                  return;
+                }
+                if (!repository.save({ config: newConfig, members, events })) {
+                  setStorageWarning('Không thể lưu cấu hình mới. Cấu hình hiện tại vẫn được giữ nguyên.');
+                  return;
+                }
+                setConfig(newConfig);
+              }}
               members={members}
               events={events}
               onImportData={handleImportData}

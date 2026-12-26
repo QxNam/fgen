@@ -98,3 +98,19 @@ export interface FamilyEvent {
   memberId?: string;       // Nếu là ngày giỗ của một thành viên cụ thể
   location?: string;
 }
+
+// Canonical tenant domain. The current demo UI still uses FamilyMember as its
+// legacy view model; mapping to these records is explicit and does not infer
+// an account from a person's name.
+export type TenantRole = 'admin' | 'viewer';
+export type ParentageKind = 'biological' | 'adopted' | 'step' | 'unknown';
+export type GenealogicalDatePrecision = 'unknown' | 'year' | 'month' | 'day' | 'approximate';
+
+export interface Clan { id: string; name: string; slug: string; settings: Record<string, unknown>; }
+export interface Branch { id: string; clanId: string; name: string; }
+export interface Account { id: string; authSubject: string; displayName?: string; }
+export interface Membership { id: string; accountId: string; clanId: string; role: TenantRole; linkedPersonId?: string; }
+export interface Person { id: string; clanId: string; branchId?: string; displayName: string; generationNo?: number; }
+export interface Parentage { id: string; clanId: string; parentId: string; childId: string; kind: ParentageKind; }
+export interface Union { id: string; clanId: string; status: 'current' | 'ended' | 'unknown'; partnerIds: [string, string]; }
+export interface GenealogicalDate { precision: GenealogicalDatePrecision; year?: number; month?: number; day?: number; calendar?: 'solar' | 'lunar'; approximate?: boolean; }

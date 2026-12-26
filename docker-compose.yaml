@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:17
+    pull_policy: never
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-fgen_dev}
+      POSTGRES_USER: ${POSTGRES_USER:-fgen_dev}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env before starting the local database}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - fgen_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  fgen_postgres_data:

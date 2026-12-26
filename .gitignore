@@ -7,6 +7,9 @@ coverage/
 .env*
 !.env.example
 
+# Optional local Docker Compose overrides can contain machine-specific settings.
+docker-compose.override.yaml
+
 # Local browser smoke artifacts (not source)
 docs/development/ui-baseline/screenshots/
 docs/development/ui-baseline/results.json

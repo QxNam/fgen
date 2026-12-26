@@ -99,7 +99,7 @@ Mỗi task là đơn vị giao Codex, scope hẹp, dependency và AC kiểm th�
 **Verification:** CI log, unit smoke, typecheck; nếu thiếu dependency báo blocked.
 
 #### FGEN-002.03 — Baseline UI regression references
-**P1 · 2 SP · implementation · planned** | Depends: FGEN-002.02
+**P1 · 2 SP · implementation · implemented locally; owner acceptance pending** | Depends: FGEN-002.02
 
 **User story:** Là người dùng, tôi muốn các luồng hiện có vẫn hoạt động sau refactor.
 
@@ -112,6 +112,22 @@ Mỗi task là đơn vị giao Codex, scope hẹp, dependency và AC kiểm th�
 - [ ] Không claim screenshots khi không chạy được
 
 **Verification:** Browser smoke desktop/mobile, ghi lỗi thực tế.
+
+#### FGEN-002.04 — Local Database Development Environment
+**P1 · 2 SP · implementation · planned** | Depends: FGEN-002.02
+
+**User story:** Là developer, tôi muốn có PostgreSQL local để phát triển và kiểm tra kết nối mà không đổi backend đã duyệt.
+
+**Technical tasks**
+- Thêm Docker Compose cho image `postgres:17` có sẵn, không pull; bind host port 5433, named persistent volume, healthcheck và environment variables.
+- Cập nhật `.env.example`, `.gitignore`, README cho cách cấu hình, chạy, kết nối và kiểm tra dữ liệu còn sau restart.
+
+**Acceptance criteria**
+- [ ] Chỉ dùng image local `postgres:17`; service healthy và kết nối SQL được qua host port 5433.
+- [ ] Dữ liệu smoke test còn sau container restart; named volume chỉ bị xóa theo lệnh destructive rõ ràng.
+- [ ] Không thêm schema/migration nghiệp vụ hoặc đưa secret vào repository; Supabase vẫn là backend đã xác nhận.
+
+**Verification:** Docker Compose config; start không pull; readiness + SQL connection; ghi/đọc smoke row qua restart; secret check.
 
 #### FGEN-006.01 — Remove clan hardcodes
 **P1 · 3 SP · implementation · planned** | Depends: FGEN-002.02
@@ -131,7 +147,7 @@ Mỗi task là đơn vị giao Codex, scope hẹp, dependency và AC kiểm th�
 ### Sprint 1 — Data safety
 
 #### FGEN-003.01 — Runtime legacy schema & validation
-**P0 · 5 SP · implementation · planned** | Depends: FGEN-002.02
+**P0 · 5 SP · implementation · implemented locally; owner acceptance pending** | Depends: FGEN-002.02
 
 **User story:** Là admin, tôi muốn file sai không ghi đè gia phả.
 
@@ -146,7 +162,7 @@ Mỗi task là đơn vị giao Codex, scope hẹp, dependency và AC kiểm th�
 **Verification:** DATA-02, DB-10, API-11; fixture invalid/valid.
 
 #### FGEN-005.01 — Cycle-safe lineage & graph validation
-**P0 · 3 SP · implementation · planned** | Depends: FGEN-003.01
+**P0 · 3 SP · implementation · implemented locally; owner acceptance pending** | Depends: FGEN-003.01
 
 **User story:** Là người tra cứu, tôi muốn cây không crash khi dữ liệu lỗi.
 
@@ -161,7 +177,7 @@ Mỗi task là đơn vị giao Codex, scope hẹp, dependency và AC kiểm th�
 **Verification:** GRAPH-01/04, DB-08, API-07.
 
 #### FGEN-004.01 — Versioned local repository & recovery
-**P0 · 5 SP · implementation · planned** | Depends: FGEN-003.01, FGEN-005.01
+**P0 · 5 SP · implementation · implemented locally; owner acceptance pending** | Depends: FGEN-003.01, FGEN-005.01
 
 **User story:** Là admin demo, tôi muốn cập nhật phiên bản mà không mất hồ sơ.
 
@@ -176,7 +192,7 @@ Mỗi task là đơn vị giao Codex, scope hẹp, dependency và AC kiểm th�
 **Verification:** DATA-01/03; round trip, parse failure, quota simulation.
 
 #### FGEN-003.02 — Local import preview & safe reset
-**P0 · 3 SP · implementation · planned** | Depends: FGEN-003.01, FGEN-004.01
+**P0 · 3 SP · implementation · implemented locally; owner acceptance pending** | Depends: FGEN-003.01, FGEN-004.01
 
 **User story:** Là admin, tôi muốn xem và xác nhận ảnh hưởng trước import/reset.
 
@@ -191,7 +207,7 @@ Mỗi task là đơn vị giao Codex, scope hẹp, dependency và AC kiểm th�
 **Verification:** DB-10/API-11 local fixtures, rollback.
 
 #### FGEN-007.01 — Tenant domain & canonical schema ADR review
-**P0 · 5 SP · implementation · planned** | Depends: FGEN-002.02
+**P0 · 5 SP · implementation · implemented locally; owner acceptance pending** | Depends: FGEN-002.02
 
 **User story:** Là architect, tôi muốn domain không phụ thuộc họ cụ thể.
 

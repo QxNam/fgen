@@ -6,6 +6,7 @@
 import React, { useEffect, useState } from 'react';
 import { ClanConfig, ClanMemberDefaults, FamilyMember, FamilyEvent } from '../types';
 import { getEventLocation } from '../utils/clanDefaults';
+import { formatLegacyIssues, MAX_LEGACY_JSON_BYTES, parseLegacyBackup } from '../utils/legacyValidation';
 import { 
   Settings, 
   MapPin, 
@@ -26,8 +27,8 @@ interface SettingsTabProps {
   config: ClanConfig;
   onUpdateConfig: (newConfig: ClanConfig) => void;
   members: FamilyMember[];
-  onImportData: (members: FamilyMember[], events: FamilyEvent[], config: ClanConfig) => void;
-  onResetToDefault: () => void;
+  onImportData: (members: FamilyMember[], events: FamilyEvent[], config: ClanConfig) => boolean;
+  onResetToDefault: () => boolean;
   isDarkMode: boolean;
   onToggleDarkMode: () => void;
   events: FamilyEvent[];
@@ -43,6 +44,7 @@ export default function SettingsTab({
   onToggleDarkMode,
   events
 }: SettingsTabProps) {
+  const [pendingImport, setPendingImport] = useState<{ members: FamilyMember[]; events: FamilyEvent[]; config: ClanConfig } | null>(null);
   const [clanName, setClanName] = useState<string>(config.clanName);
   const [patriarch, setPatriarch] = useState<string>(config.patriarchName);
   const [origin, setOrigin] = useState<string>(config.ancestorOrigin);
@@ -116,24 +118,28 @@ export default function SettingsTab({
 
   // Nhập file dữ liệu JSON Gia Phả (Import backup)
   const handleImportJSON = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setPendingImport(null);
+    setErrorMsg('');
     const fileReader = new FileReader();
     const files = e.target.files;
     if (!files || files.length === 0) return;
+    if (files[0].size > MAX_LEGACY_JSON_BYTES) {
+      setErrorMsg('File sao lưu vượt giới hạn kích thước. File chưa được nạp.');
+      e.target.value = '';
+      return;
+    }
 
     fileReader.onload = (event) => {
-      try {
-        const parsed = JSON.parse(event.target?.result as string);
-        if (parsed.members && Array.isArray(parsed.members) && parsed.config) {
-          onImportData(parsed.members, parsed.events || [], parsed.config);
-          triggerToast("Phục hồi cơ sở dữ liệu phả lục thành công!");
-          setErrorMsg('');
-        } else {
-          setErrorMsg("Định dạng file sao lưu JSON không hợp lệ. Vui lòng kiểm tra lại cấu trúc.");
-        }
-      } catch (err) {
-        setErrorMsg("Độ phân giải JSON lỗi. File tải lên không đúng quy chuẩn mã hóa.");
+      const result = parseLegacyBackup(String(event.target?.result ?? ''));
+      if (result.ok === false) {
+        setErrorMsg(formatLegacyIssues(result.issues));
+        return;
       }
+      const { members: importedMembers, events: importedEvents, config: importedConfig } = result.data;
+      setPendingImport({ members: importedMembers, events: importedEvents, config: importedConfig });
+      setErrorMsg('');
     };
+    fileReader.onerror = () => setErrorMsg('Không thể đọc file sao lưu. File chưa được nạp.');
     fileReader.readAsText(files[0]);
   };
 
@@ -378,6 +384,22 @@ export default function SettingsTab({
                   className="hidden"
                 />
               </label>
+              {pendingImport && (
+                <div className="rounded-xl border border-amber-300 bg-amber-50 dark:bg-amber-950/30 p-3 text-xs space-y-2">
+                  <p className="font-bold">Xem trước bản sao lưu</p>
+                  <p>{pendingImport.members.length} thành viên · {pendingImport.events.length} sự kiện · cấu hình “{pendingImport.config.clanName}”. Khi xác nhận, dữ liệu hiện tại sẽ được thay thế.</p>
+                  <div className="flex gap-2">
+                    <button onClick={() => {
+                      if (onImportData(pendingImport.members, pendingImport.events, pendingImport.config)) {
+                        triggerToast('Phục hồi cơ sở dữ liệu phả lục thành công!');
+                        setPendingImport(null);
+                        setErrorMsg('');
+                      } else setErrorMsg('Không thể lưu bản nhập. Dữ liệu hiện tại vẫn được giữ nguyên.');
+                    }} className="px-3 py-1.5 rounded-lg bg-amber-700 text-white font-bold">Xác nhận nạp</button>
+                    <button onClick={() => setPendingImport(null)} className="px-3 py-1.5 rounded-lg border border-stone-300">Hủy</button>
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Hoàn trả về mặc định */}
@@ -388,8 +410,7 @@ export default function SettingsTab({
               <button
                 onClick={() => {
                   if (window.confirm("Chú ý: Hành động này sẽ xoá toàn bộ dữ liệu gia phả hiện tại và nạp lại bộ dữ liệu mẫu ban đầu (demo), không phải cấu hình của gia tộc hiện tại. Bạn chắc chắn muốn khôi phục?")) {
-                    onResetToDefault();
-                    triggerToast("Đã khôi phục bộ dữ liệu mẫu ban đầu!");
+                    if (onResetToDefault()) triggerToast("Đã khôi phục bộ dữ liệu mẫu ban đầu!");
                   }
                 }}
                 className="w-full bg-red-500/10 hover:bg-red-500/20 text-red-700 dark:text-red-400 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-all border border-red-500/10"
