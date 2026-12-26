@@ -1,0 +1,3 @@
+[mcp_servers.postgres]
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-postgres", "postgresql://fgen_dev:local-validation-only@localhost:5432/fgen_dev"]
