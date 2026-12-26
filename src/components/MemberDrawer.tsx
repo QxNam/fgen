@@ -4,7 +4,8 @@
  */
 
 import React, { useState, useEffect, useMemo } from 'react';
-import { FamilyMember } from '../types';
+import { ClanConfig, FamilyMember } from '../types';
+import { getClanWatermark } from '../utils/clanDefaults';
 import { getZodiacSign, formatLunarDayText, getCanChiYear } from '../utils/lunar';
 import { isSafeImageUrl } from '../utils/image';
 import { getChildTypeLabel, getMarriageStatusLabel, getResolvedSpouses } from '../utils/family';
@@ -28,6 +29,7 @@ import {
 } from 'lucide-react';
 
 interface MemberDrawerProps {
+  config: ClanConfig;
   member: FamilyMember | null;
   allMembers: FamilyMember[];
   onClose: () => void;
@@ -37,6 +39,7 @@ interface MemberDrawerProps {
 }
 
 export default function MemberDrawer({
+  config,
   member,
   allMembers,
   onClose,
@@ -319,7 +322,7 @@ export default function MemberDrawer({
             
             {/* Giả lập thẻ Parchment cổ điển tinh tế */}
             <div className="p-4 bg-amber-50/45 dark:bg-stone-950/25 rounded-md border border-amber-900/10 dark:border-stone-800 relative">
-              <div className="absolute top-1 right-2 opacity-5 font-serif text-3xl font-bold">QUÁCH</div>
+              <div className="absolute top-1 right-2 opacity-5 font-serif text-3xl font-bold">{getClanWatermark(config)}</div>
               <p className="text-stone-700 dark:text-stone-300 text-xs font-serif leading-relaxed text-justify whitespace-pre-wrap">
                 {member.biography}
               </p>

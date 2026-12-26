@@ -45,7 +45,7 @@ export default function HomeTab({
     const males = members.filter(m => m.gender === 'Nam').length;
     const females = members.filter(m => m.gender === 'Nữ').length;
     
-    // Tìm số đời thực tế và khoảng đời (ví dụ: Đời 18 - 24)
+    // Tìm số đời thực tế và khoảng đời
     const uniqueGenerations = new Set(members.map(m => m.generation)).size;
     const minGen = members.length > 0 ? Math.min(...members.map(m => m.generation)) : 0;
     const maxGen = members.length > 0 ? Math.max(...members.map(m => m.generation)) : 0;
@@ -102,7 +102,7 @@ export default function HomeTab({
     {
       title: "Khuyến học khuyến tài",
       content: "Đời trước siêng gieo hạt thiện lành, đời sau hăng say học hỏi nghiên cứu khoa học cứu người, giữ vững cốt cách dòng họ hiếu học.",
-      author: "Quách Hữu tông huấn"
+      author: "Gia huấn truyền thống"
     }
   ];
 

@@ -3,8 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
-import { ClanConfig, FamilyMember, FamilyEvent } from '../types';
+import React, { useEffect, useState } from 'react';
+import { ClanConfig, ClanMemberDefaults, FamilyMember, FamilyEvent } from '../types';
+import { getEventLocation } from '../utils/clanDefaults';
 import { 
   Settings, 
   MapPin, 
@@ -47,6 +48,28 @@ export default function SettingsTab({
   const [origin, setOrigin] = useState<string>(config.ancestorOrigin);
   const [hallTitle, setHallTitle] = useState<string>(config.hallOfFameTitle);
   const [summary, setSummary] = useState<string>(config.historySummary);
+  const [memberDefaults, setMemberDefaults] = useState<ClanMemberDefaults>(config.memberDefaults ?? {});
+  const [eventLocation, setEventLocation] = useState<string>(getEventLocation(config));
+
+  // Imports/reset update the active config; never carry draft defaults across configs.
+  useEffect(() => {
+    setClanName(config.clanName);
+    setPatriarch(config.patriarchName);
+    setOrigin(config.ancestorOrigin);
+    setHallTitle(config.hallOfFameTitle);
+    setSummary(config.historySummary);
+    setMemberDefaults(config.memberDefaults ?? {});
+    setEventLocation(getEventLocation(config));
+  }, [config]);
+
+  function changeClanName(value: string) {
+    if (value.trim() !== clanName.trim()) {
+      setMemberDefaults({});
+      setEventLocation('');
+    }
+    setClanName(value);
+  }
+
   
   const [successMsg, setSuccessMsg] = useState<string>('');
   const [errorMsg, setErrorMsg] = useState<string>('');
@@ -55,11 +78,14 @@ export default function SettingsTab({
   const handleSaveInfo = (e: React.FormEvent) => {
     e.preventDefault();
     onUpdateConfig({
+      ...config,
       clanName,
       patriarchName: patriarch,
       ancestorOrigin: origin,
       hallOfFameTitle: hallTitle,
-      historySummary: summary
+      historySummary: summary,
+      memberDefaults: { ...memberDefaults },
+      defaultEventLocation: eventLocation.trim()
     });
     triggerToast("Đã cập nhật thông tin Gia Tộc bản bộ!");
   };
@@ -146,8 +172,8 @@ export default function SettingsTab({
                 <input
                   type="text"
                   value={clanName}
-                  onChange={(e) => setClanName(e.target.value)}
-                  placeholder="Ví dụ: Quách Hữu, Vũ Đình..."
+                  onChange={(e) => changeClanName(e.target.value)}
+                  placeholder="Nhập tên dòng họ..."
                   required
                   className="w-full pl-10 pr-4 py-2 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-950 text-xs sm:text-sm"
                 />
@@ -199,7 +225,7 @@ export default function SettingsTab({
                 type="text"
                 value={hallTitle}
                 onChange={(e) => setHallTitle(e.target.value)}
-                placeholder="Ví dụ: Quách Hữu Thế Từ, Từ đường ngành..."
+                placeholder="Ví dụ: Tên từ đường, nhà thờ tổ..."
                 className="w-full px-4 py-2 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-950 text-xs sm:text-sm"
               />
             </div>
@@ -221,6 +247,35 @@ export default function SettingsTab({
             </div>
 
           </div>
+
+          <fieldset className="border-t border-stone-100 dark:border-stone-800 pt-4 space-y-3">
+            <legend className="text-xs font-bold text-stone-500 dark:text-stone-400 uppercase tracking-wider">
+              Mặc định khi khai phả và tạo sự kiện
+            </legend>
+            <p className="text-[11px] text-stone-500">Tùy chọn. Đổi tên dòng họ sẽ xóa các mặc định bên dưới để tránh dùng nhầm. Không tự điền họ/tên đệm cho phối ngẫu.</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label className="space-y-1 text-xs">
+                <span>Họ mặc định</span>
+                <input type="text" value={memberDefaults.lastName ?? ''} onChange={e => setMemberDefaults(d => ({ ...d, lastName: e.target.value }))} placeholder="Họ mặc định (tùy chọn)" className="w-full px-3 py-2 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-950" />
+              </label>
+              <label className="space-y-1 text-xs">
+                <span>Tên đệm mặc định</span>
+                <input type="text" value={memberDefaults.middleName ?? ''} onChange={e => setMemberDefaults(d => ({ ...d, middleName: e.target.value }))} placeholder="Tên đệm mặc định (tùy chọn)" className="w-full px-3 py-2 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-950" />
+              </label>
+              <label className="space-y-1 text-xs">
+                <span>Chi/ngành mặc định</span>
+                <input type="text" value={memberDefaults.branch ?? ''} onChange={e => setMemberDefaults(d => ({ ...d, branch: e.target.value }))} placeholder="Chi/ngành mặc định (tùy chọn)" className="w-full px-3 py-2 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-950" />
+              </label>
+              <label className="space-y-1 text-xs">
+                <span>Đời khởi đầu (khi chưa có thành viên)</span>
+                <input type="number" min="1" max="99" step="1" value={memberDefaults.initialGeneration ?? ''} onChange={e => setMemberDefaults(d => ({ ...d, initialGeneration: e.target.value === '' ? undefined : Number(e.target.value) }))} placeholder="1" className="w-full px-3 py-2 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-950" />
+              </label>
+              <label className="space-y-1 text-xs sm:col-span-2">
+                <span>Địa điểm sự kiện mặc định</span>
+                <input type="text" value={eventLocation} onChange={e => setEventLocation(e.target.value)} placeholder="Địa điểm mặc định (tùy chọn)" className="w-full px-3 py-2 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-950" />
+              </label>
+            </div>
+          </fieldset>
 
           <div className="pt-2 flex justify-end">
             <button
@@ -332,9 +387,9 @@ export default function SettingsTab({
               </p>
               <button
                 onClick={() => {
-                  if (window.confirm("Chú ý: Hành động này sẽ xoá toàn bộ thay đổi tự tạo của bạn và khôi phục về cây Gia phả mặc định (đời 18–24). Bạn chắc chắn muốn khôi phục?")) {
+                  if (window.confirm("Chú ý: Hành động này sẽ xoá toàn bộ dữ liệu gia phả hiện tại và nạp lại bộ dữ liệu mẫu ban đầu (demo), không phải cấu hình của gia tộc hiện tại. Bạn chắc chắn muốn khôi phục?")) {
                     onResetToDefault();
-                    triggerToast("Đã khôi phục dữ liệu phả lục Quách Hữu tộc thuở ban sơ!");
+                    triggerToast("Đã khôi phục bộ dữ liệu mẫu ban đầu!");
                   }
                 }}
                 className="w-full bg-red-500/10 hover:bg-red-500/20 text-red-700 dark:text-red-400 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-all border border-red-500/10"

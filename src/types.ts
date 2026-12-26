@@ -52,7 +52,7 @@ export interface FamilyMember {
   realName?: string;       // Tên húy, Tên tục xưa (e.g., "Nguyễn Văn Tèo")
   
   // Thông tin nơi yên nghỉ & hành trạng
-  burialPlace?: string;    // Mộ phần (e.g., "Khu mộ gia tộc xã Hành Thiện, Nam Định")
+  burialPlace?: string;    // Mộ phần
   currentResidence?: string; // Nơi ở hiện tại (nếu còn sống)
   biography?: string;      // Tiểu sử, hành trạng, công đức xã hội/dòng họ
   
@@ -69,12 +69,21 @@ export interface FamilyMember {
   relationNote?: string;   // Ghi chú thêm (vd: "Con riêng của mẹ", "Con nuôi từ nhỏ")
 }
 
+export interface ClanMemberDefaults {
+  lastName?: string;
+  middleName?: string;
+  branch?: string;
+  initialGeneration?: number; // Used when no existing member generation is available
+}
+
 export interface ClanConfig {
   clanName: string;       // Tên dòng họ (e.g. "Nguyễn Huy")
   patriarchName: string;  // Tôn trưởng / Trưởng tộc đương nhiệm
-  ancestorOrigin: string; // Quê quán Tổ quán (e.g., "Hành Thiện, Xuân Trường, Nam Định")
+  ancestorOrigin: string; // Quê quán Tổ quán
   hallOfFameTitle: string; // Tên từ đường/Phòng truyền thống
   historySummary: string; // Lược sử dòng họ
+  memberDefaults?: ClanMemberDefaults; // Optional: legacy configs remain valid
+  defaultEventLocation?: string; // Explicit empty string disables location default
 }
 
 export interface FamilyEvent {

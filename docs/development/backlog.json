@@ -1,0 +1,1525 @@
+{
+  "project": "FGEN",
+  "version": "1.0",
+  "date": "2026-12-26",
+  "status": "planning_only",
+  "repository": "https://github.com/QxNam/fgen",
+  "auditBaseline": "f069f4385761f33966c7028652b85dd077bec083",
+  "assumptions": [
+    "No task implemented; no GitHub issue created.",
+    "Sprint labels are dependency waves, not committed dates; effort points relative, calibrate after Sprint 0.",
+    "P0/P1 required for beta unless owner revises scope; P2 optional.",
+    "Only synthetic fixtures until gate; no paid services or production deployment without owner approval."
+  ],
+  "epics": [
+    {
+      "id": "E0",
+      "title": "Governance & decisions"
+    },
+    {
+      "id": "E1",
+      "title": "Engineering Foundation"
+    },
+    {
+      "id": "E2",
+      "title": "Data Integrity & Graph Safety"
+    },
+    {
+      "id": "E3",
+      "title": "Tenant Domain & API Contracts"
+    },
+    {
+      "id": "E4",
+      "title": "Supabase Database & Isolation"
+    },
+    {
+      "id": "E5",
+      "title": "Identity, Self-service & Membership"
+    },
+    {
+      "id": "E6",
+      "title": "Genealogy Management"
+    },
+    {
+      "id": "E7",
+      "title": "Private Media, Migration & Recovery"
+    },
+    {
+      "id": "E8",
+      "title": "Family Portal, Calendar & Accessibility"
+    },
+    {
+      "id": "E9",
+      "title": "Beta Quality & Operations"
+    }
+  ],
+  "features": [
+    {
+      "id": "FGEN-001",
+      "epic": "E0",
+      "title": "Governance & seed",
+      "goal": "Xác nhận seed giả, bảo vệ repo, khóa phạm vi và quyết định mở"
+    },
+    {
+      "id": "FGEN-002",
+      "epic": "E1",
+      "title": "Build foundation",
+      "goal": "Reproducible build, lint/typecheck/tests, CI"
+    },
+    {
+      "id": "FGEN-003",
+      "epic": "E2",
+      "title": "Import & domain validation",
+      "goal": "Chặn dữ liệu không hợp lệ trước write"
+    },
+    {
+      "id": "FGEN-004",
+      "epic": "E2",
+      "title": "Local persistence & recovery",
+      "goal": "Không mất dữ liệu khi version/parse/quota lỗi"
+    },
+    {
+      "id": "FGEN-005",
+      "epic": "E2",
+      "title": "Safe graph traversal",
+      "goal": "Cycle safety, fixtures, canonical edge semantics"
+    },
+    {
+      "id": "FGEN-006",
+      "epic": "E1",
+      "title": "De-clan UI",
+      "goal": "Không hardcode dòng họ, giữ UX"
+    },
+    {
+      "id": "FGEN-007",
+      "epic": "E3",
+      "title": "Tenant domain design",
+      "goal": "Mô hình Clan/Account/Membership, ADR và fixtures"
+    },
+    {
+      "id": "FGEN-008",
+      "epic": "E3",
+      "title": "Repository & contracts",
+      "goal": "Shared domain / HTTP adapter, canonical projection"
+    },
+    {
+      "id": "FGEN-009",
+      "epic": "E4",
+      "title": "Supabase feasibility",
+      "goal": "POC, chi phí/region/SMTP/backup, không mua dịch vụ khi chưa duyệt"
+    },
+    {
+      "id": "FGEN-010",
+      "epic": "E4",
+      "title": "Database migrations & isolation",
+      "goal": "Schema, FK, RLS, roles, transaction"
+    },
+    {
+      "id": "FGEN-011",
+      "epic": "E5",
+      "title": "Identity & self-service",
+      "goal": "OTP, session, onboarding, invitation/revoke"
+    },
+    {
+      "id": "FGEN-012",
+      "epic": "E6",
+      "title": "Genealogy REST + admin",
+      "goal": "Clan/branch/person/relationship/graph APIs và admin UI"
+    },
+    {
+      "id": "FGEN-013",
+      "epic": "E7",
+      "title": "Media & import/export",
+      "goal": "Private media, migration, backup binary"
+    },
+    {
+      "id": "FGEN-014",
+      "epic": "E8",
+      "title": "Family Portal",
+      "goal": "Viewer, privacy, mobile/accessibility, search"
+    },
+    {
+      "id": "FGEN-015",
+      "epic": "E8",
+      "title": "Calendar & print",
+      "goal": "Lịch âm đúng nghiệp vụ, event, print"
+    },
+    {
+      "id": "FGEN-016",
+      "epic": "E9",
+      "title": "Beta release & operations",
+      "goal": "Security, recovery, performance, UAT, runbook"
+    }
+  ],
+  "sprints": [
+    {
+      "sprint": 0,
+      "title": "Foundation",
+      "milestone": "M0 — local baseline",
+      "exitGate": "Reproducible local build and policy/seed baseline",
+      "taskIds": [
+        "FGEN-001.01",
+        "FGEN-002.01",
+        "FGEN-002.02",
+        "FGEN-002.03",
+        "FGEN-006.01"
+      ],
+      "storyPoints": 13
+    },
+    {
+      "sprint": 1,
+      "title": "Data safety",
+      "milestone": "M1 — safe local demo",
+      "exitGate": "No reset, invalid imports rejected, traversal safe, tenant domain review",
+      "taskIds": [
+        "FGEN-003.01",
+        "FGEN-005.01",
+        "FGEN-004.01",
+        "FGEN-003.02",
+        "FGEN-007.01"
+      ],
+      "storyPoints": 21
+    },
+    {
+      "sprint": 2,
+      "title": "Canonical model + feasibility",
+      "milestone": "M2 — contract & POC ready",
+      "exitGate": "Canonical fixture parity, contracts and Supabase feasibility approval",
+      "taskIds": [
+        "FGEN-008.01",
+        "FGEN-008.02",
+        "FGEN-008.03",
+        "FGEN-009.01",
+        "FGEN-009.02"
+      ],
+      "storyPoints": 21
+    },
+    {
+      "sprint": 3,
+      "title": "DB isolation",
+      "milestone": "M3 — secured data foundation",
+      "exitGate": "Ephemeral migrations + RLS + cross-tenant tests",
+      "taskIds": [
+        "FGEN-010.01",
+        "FGEN-010.02",
+        "FGEN-010.03",
+        "FGEN-010.04"
+      ],
+      "storyPoints": 21
+    },
+    {
+      "sprint": 4,
+      "title": "Auth & onboarding",
+      "milestone": "M4 — authenticated private SaaS",
+      "exitGate": "OTP session, self-service, invite/revoke works",
+      "taskIds": [
+        "FGEN-011.01",
+        "FGEN-011.02",
+        "FGEN-011.03",
+        "FGEN-011.04"
+      ],
+      "storyPoints": 20
+    },
+    {
+      "sprint": 5,
+      "title": "Genealogy core",
+      "milestone": "M5 — management alpha",
+      "exitGate": "Admin operations and graph API with existing UI",
+      "taskIds": [
+        "FGEN-012.01",
+        "FGEN-012.02",
+        "FGEN-012.03",
+        "FGEN-012.04",
+        "FGEN-012.05"
+      ],
+      "storyPoints": 25
+    },
+    {
+      "sprint": 6,
+      "title": "Portal & private media/import",
+      "milestone": "M6 — family portal alpha",
+      "exitGate": "Viewer mobile, private objects, import dry-run/commit",
+      "taskIds": [
+        "FGEN-014.01",
+        "FGEN-014.02",
+        "FGEN-013.01",
+        "FGEN-013.02"
+      ],
+      "storyPoints": 18
+    },
+    {
+      "sprint": 7,
+      "title": "Calendar & recovery",
+      "milestone": "M7 — feature complete candidate",
+      "exitGate": "Calendar fixtures and binary backup restore, print",
+      "taskIds": [
+        "FGEN-013.03",
+        "FGEN-013.04",
+        "FGEN-015.01",
+        "FGEN-015.02",
+        "FGEN-015.03"
+      ],
+      "storyPoints": 21
+    },
+    {
+      "sprint": 8,
+      "title": "Release validation",
+      "milestone": "M8 — MVP beta approval",
+      "exitGate": "Security/restore/perf/UAT plus owner signoff",
+      "taskIds": [
+        "FGEN-016.01",
+        "FGEN-016.02",
+        "FGEN-016.03",
+        "FGEN-016.04"
+      ],
+      "storyPoints": 15
+    }
+  ],
+  "tasks": [
+    {
+      "id": "FGEN-001.01",
+      "package": "FGEN-001",
+      "epic": "E0",
+      "sprint": 0,
+      "priority": "P0",
+      "storyPoints": 2,
+      "dependsOn": [],
+      "title": "Repo policy & synthetic data",
+      "userStory": "Là chủ sản phẩm, tôi muốn dev không làm lộ dữ liệu thật.",
+      "technicalTasks": [
+        "Ghi nhận PD-002 seed giả, rà repo policy, ignored secrets và fixture rules",
+        "Chốt quy trình branch/review/deploy; không đổi visibility repo tự động"
+      ],
+      "acceptanceCriteria": [
+        "PD-002 đã xác nhận, không cần xác minh lại; phần policy phải có owner approval",
+        "Không đưa PII/secret vào git/test; không tự force-push hoặc đổi public/private"
+      ],
+      "verification": [
+        "Review decision log và secret scan phạm vi được phép"
+      ],
+      "openApiOperationIds": [],
+      "decisionGate": "Owner xác nhận policy repo và quyền PR/merge",
+      "type": "decision",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-002.01",
+      "package": "FGEN-002",
+      "epic": "E1",
+      "sprint": 0,
+      "priority": "P0",
+      "storyPoints": 3,
+      "dependsOn": [],
+      "title": "Baseline inventory & reproducible install",
+      "userStory": "Là developer, tôi muốn khởi động đúng codebase hiện hành.",
+      "technicalTasks": [
+        "Read HEAD, AGENTS, package scripts, environment; xác định Node/npm supported",
+        "Thêm README setup, env.example placeholder, lockfile nếu thiếu; không đổi UI"
+      ],
+      "acceptanceCriteria": [
+        "Commit baseline được ghi; clean install theo lockfile thành công hoặc blocker network được tái hiện rõ",
+        "README chạy local/build rõ ràng; không secret"
+      ],
+      "verification": [
+        "npm ci (nếu npm), npm run build; log exact commands"
+      ],
+      "openApiOperationIds": [],
+      "decisionGate": null,
+      "type": "implementation",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-002.02",
+      "package": "FGEN-002",
+      "epic": "E1",
+      "sprint": 0,
+      "priority": "P0",
+      "storyPoints": 3,
+      "dependsOn": [
+        "FGEN-002.01"
+      ],
+      "title": "Typecheck, test harness & CI",
+      "userStory": "Là developer, tôi muốn regression được phát hiện trước merge.",
+      "technicalTasks": [
+        "Chọn test runner phù hợp, script typecheck/lint/test/build",
+        "CI clean runner, caching lockfile, smoke fixture và secret check"
+      ],
+      "acceptanceCriteria": [
+        "CI chạy test/typecheck/build; thất bại merge gate được ghi rõ",
+        "CSS/tree hiện tại không bị rewrite"
+      ],
+      "verification": [
+        "CI log, unit smoke, typecheck; nếu thiếu dependency báo blocked"
+      ],
+      "openApiOperationIds": [],
+      "decisionGate": null,
+      "type": "implementation",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-002.03",
+      "package": "FGEN-002",
+      "epic": "E1",
+      "sprint": 0,
+      "priority": "P1",
+      "storyPoints": 2,
+      "dependsOn": [
+        "FGEN-002.02"
+      ],
+      "title": "Baseline UI regression references",
+      "userStory": "Là người dùng, tôi muốn các luồng hiện có vẫn hoạt động sau refactor.",
+      "technicalTasks": [
+        "Chạy app fixture 38 người, ghi screenshots/interaction smoke theo màn hình",
+        "Xác định expected behaviors và lỗi baseline"
+      ],
+      "acceptanceCriteria": [
+        "Tree ngang/dọc, zoom, drawer, form, event, dark, print ghi baseline",
+        "Không claim screenshots khi không chạy được"
+      ],
+      "verification": [
+        "Browser smoke desktop/mobile, ghi lỗi thực tế"
+      ],
+      "openApiOperationIds": [],
+      "decisionGate": null,
+      "type": "implementation",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-006.01",
+      "package": "FGEN-006",
+      "epic": "E1",
+      "sprint": 0,
+      "priority": "P1",
+      "storyPoints": 3,
+      "dependsOn": [
+        "FGEN-002.02"
+      ],
+      "title": "Remove clan hardcodes",
+      "userStory": "Là admin một họ khác, tôi muốn form/event phản ánh đúng gia tộc.",
+      "technicalTasks": [
+        "Tách default name/branch/generation, location từ config",
+        "Giữ seed demo riêng, không tự nhập tên/họ khác"
+      ],
+      "acceptanceCriteria": [
+        "Config họ A/B không lẫn defaults; xóa hardcode nghiệp vụ trong form/event",
+        "UI seed gốc giữ tương thích"
+      ],
+      "verification": [
+        "Unit, UI smoke 2 config synthetic"
+      ],
+      "openApiOperationIds": [],
+      "decisionGate": null,
+      "type": "implementation",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-003.01",
+      "package": "FGEN-003",
+      "epic": "E2",
+      "sprint": 1,
+      "priority": "P0",
+      "storyPoints": 5,
+      "dependsOn": [
+        "FGEN-002.02"
+      ],
+      "title": "Runtime legacy schema & validation",
+      "userStory": "Là admin, tôi muốn file sai không ghi đè gia phả.",
+      "technicalTasks": [
+        "Parse/validate member/config/events, types, sizes, duplicate ID, dangling refs, self edge",
+        "Return safe structured issues; block mutation"
+      ],
+      "acceptanceCriteria": [
+        "Malformed/invalid JSON, orphan, duplicate và invalid year bị reject trước state write",
+        "Không echo dữ liệu riêng tư"
+      ],
+      "verification": [
+        "DATA-02, DB-10, API-11; fixture invalid/valid"
+      ],
+      "openApiOperationIds": [],
+      "decisionGate": null,
+      "type": "implementation",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-005.01",
+      "package": "FGEN-005",
+      "epic": "E2",
+      "sprint": 1,
+      "priority": "P0",
+      "storyPoints": 3,
+      "dependsOn": [
+        "FGEN-003.01"
+      ],
+      "title": "Cycle-safe lineage & graph validation",
+      "userStory": "Là người tra cứu, tôi muốn cây không crash khi dữ liệu lỗi.",
+      "technicalTasks": [
+        "Visited riêng theo chiều, iterative traversal; validate ancestor cycles & branch refs",
+        "Test multiple spouses, disconnected roots, step/adoptive"
+      ],
+      "acceptanceCriteria": [
+        "Cycle/self-parent bị chặn trước write; traversal lỗi không stack overflow",
+        "Không bỏ node hợp lệ chỉ vì visited chung"
+      ],
+      "verification": [
+        "GRAPH-01/04, DB-08, API-07"
+      ],
+      "openApiOperationIds": [],
+      "decisionGate": null,
+      "type": "implementation",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-004.01",
+      "package": "FGEN-004",
+      "epic": "E2",
+      "sprint": 1,
+      "priority": "P0",
+      "storyPoints": 5,
+      "dependsOn": [
+        "FGEN-003.01",
+        "FGEN-005.01"
+      ],
+      "title": "Versioned local repository & recovery",
+      "userStory": "Là admin demo, tôi muốn cập nhật phiên bản mà không mất hồ sơ.",
+      "technicalTasks": [
+        "Bọc local persistence, có schemaVersion, migration, snapshot atomic/backup",
+        "Catch parse/quota error và recovery, không auto-reset"
+      ],
+      "acceptanceCriteria": [
+        "Version bump, bad JSON, quota không ghi đè snapshot cũ",
+        "Demo adapter giữ seed/IDs/đời, save status đúng"
+      ],
+      "verification": [
+        "DATA-01/03; round trip, parse failure, quota simulation"
+      ],
+      "openApiOperationIds": [],
+      "decisionGate": null,
+      "type": "implementation",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-003.02",
+      "package": "FGEN-003",
+      "epic": "E2",
+      "sprint": 1,
+      "priority": "P0",
+      "storyPoints": 3,
+      "dependsOn": [
+        "FGEN-003.01",
+        "FGEN-004.01"
+      ],
+      "title": "Local import preview & safe reset",
+      "userStory": "Là admin, tôi muốn xem và xác nhận ảnh hưởng trước import/reset.",
+      "technicalTasks": [
+        "Dry-run counts/ref errors, explicit confirm, recovery snapshot before mutation",
+        "Guard preview revision & reset confirmation"
+      ],
+      "acceptanceCriteria": [
+        "Invalid import no state change; valid preview+confirm applied once",
+        "Failed save/restore giữ dữ liệu trước đó"
+      ],
+      "verification": [
+        "DB-10/API-11 local fixtures, rollback"
+      ],
+      "openApiOperationIds": [],
+      "decisionGate": null,
+      "type": "implementation",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-007.01",
+      "package": "FGEN-007",
+      "epic": "E3",
+      "sprint": 1,
+      "priority": "P0",
+      "storyPoints": 5,
+      "dependsOn": [
+        "FGEN-002.02"
+      ],
+      "title": "Tenant domain & canonical schema ADR review",
+      "userStory": "Là architect, tôi muốn domain không phụ thuộc họ cụ thể.",
+      "technicalTasks": [
+        "Review approved ADR, types Clan/Branch/Account/Membership/Person/Parentage/Union/date precision",
+        "Document invariants, ID mapping, 2 tenant fixtures & dual-role"
+      ],
+      "acceptanceCriteria": [
+        "Tenant scope required; Person != Account; no cross-clan links",
+        "Canonical union 2 partners, edge type distinct; review unresolved calendar/visibility before irreversible migration"
+      ],
+      "verification": [
+        "Domain unit/test fixtures, ADR checklist"
+      ],
+      "openApiOperationIds": [],
+      "decisionGate": "Review DB Spec constraints, semantics chưa rõ; default deny/unknown",
+      "type": "implementation",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-008.01",
+      "package": "FGEN-008",
+      "epic": "E3",
+      "sprint": 2,
+      "priority": "P0",
+      "storyPoints": 5,
+      "dependsOn": [
+        "FGEN-003.02",
+        "FGEN-005.01",
+        "FGEN-007.01"
+      ],
+      "title": "Canonical mapping & view-model adapter",
+      "userStory": "Là admin, tôi muốn migration giữ tất cả quan hệ đang có.",
+      "technicalTasks": [
+        "Map legacy IDs stable, branch review, spouse reverse dedup, date raw/unknown",
+        "Adapter canonical nodes/edges to existing UI; conflict report"
+      ],
+      "acceptanceCriteria": [
+        "Seed count38, distribution2/1/5/5/11/11/3, refs/labels preserved; ambiguous cases surfaced",
+        "Không sinh ngày giả, phối ngẫu/cha mẹ tự suy đoán"
+      ],
+      "verification": [
+        "Graph-02/03/04, DB-10; parity fixtures"
+      ],
+      "openApiOperationIds": [],
+      "decisionGate": null,
+      "type": "implementation",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-008.02",
+      "package": "FGEN-008",
+      "epic": "E3",
+      "sprint": 2,
+      "priority": "P1",
+      "storyPoints": 5,
+      "dependsOn": [
+        "FGEN-008.01",
+        "FGEN-004.01"
+      ],
+      "title": "Repository contracts + HTTP adapter",
+      "userStory": "Là developer, tôi muốn thay persistence mà không viết lại UI.",
+      "technicalTasks": [
+        "Shared query/command interfaces, local demo & HTTP adapter",
+        "Scope cache actor/clan/role, typed errors, feature gate"
+      ],
+      "acceptanceCriteria": [
+        "UI does not direct-write localStorage for new domain ops; mock HTTP works",
+        "Tenant switch cancels/clears private requests"
+      ],
+      "verification": [
+        "API-01/08/13 contract, local parity unit"
+      ],
+      "openApiOperationIds": [],
+      "decisionGate": null,
+      "type": "implementation",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-008.03",
+      "package": "FGEN-008",
+      "epic": "E3",
+      "sprint": 2,
+      "priority": "P0",
+      "storyPoints": 3,
+      "dependsOn": [
+        "FGEN-007.01",
+        "FGEN-002.02"
+      ],
+      "title": "OpenAPI source of truth & contract harness",
+      "userStory": "Là developer, tôi muốn frontend/backend thống nhất DTO.",
+      "technicalTasks": [
+        "Full OAS validator, pin toolchain, recheck 48 operations/71 schemas",
+        "Generate reviewed shared DTO/client or mock; add contract-test pipeline"
+      ],
+      "acceptanceCriteria": [
+        "OAS meta-validation passes; all refs/examples and role headers match",
+        "No unreviewed breaking changes, server-side validation separate"
+      ],
+      "verification": [
+        "API-01/14; smoke mocks & invalid payload tests"
+      ],
+      "openApiOperationIds": [],
+      "decisionGate": null,
+      "type": "implementation",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-009.01",
+      "package": "FGEN-009",
+      "epic": "E4",
+      "sprint": 2,
+      "priority": "P0",
+      "storyPoints": 3,
+      "dependsOn": [
+        "FGEN-007.01"
+      ],
+      "title": "Supabase feasibility and cost decision",
+      "userStory": "Là chủ sản phẩm, tôi muốn chọn region/plan/SMTP/host trước chi phí.",
+      "technicalTasks": [
+        "Review plan/quotas/storage/egress/backup and SMTP, network direct/pooler/custom login",
+        "Budget model 2/10/100 synthetic tenants, decide dev/staging resources"
+      ],
+      "acceptanceCriteria": [
+        "Document dated assumptions/risks and owner approval",
+        "No paid service/deploy/secret access without authorization"
+      ],
+      "verification": [
+        "POC plan + cost decision review"
+      ],
+      "openApiOperationIds": [],
+      "decisionGate": "Owner duyệt plan, region, host, SMTP, budget và quyền tạo sandbox",
+      "type": "decision",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-009.02",
+      "package": "FGEN-009",
+      "epic": "E4",
+      "sprint": 2,
+      "priority": "P0",
+      "storyPoints": 5,
+      "dependsOn": [
+        "FGEN-009.01",
+        "FGEN-008.03"
+      ],
+      "title": "Supabase isolated sandbox POC",
+      "userStory": "Là architect, tôi muốn chứng minh restricted role/RLS và restore khả thi.",
+      "technicalTasks": [
+        "Approved isolated dev only: sample schema/role, transaction context pool, OTP/SMTP, private storage, backup DB+objects",
+        "Record proof & blockers; do not use real PII"
+      ],
+      "acceptanceCriteria": [
+        "Two synthetic tenants negative access passes, pool context cleared; OTP and object access work",
+        "Restore feasibility evidence; fail blocks FGEN-010 release"
+      ],
+      "verification": [
+        "DB-02/03/11/13/15, API-02/05"
+      ],
+      "openApiOperationIds": [],
+      "decisionGate": "Chỉ thực hiện khi sandbox/credentials và chi phí được duyệt",
+      "type": "spike",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-010.01",
+      "package": "FGEN-010",
+      "epic": "E4",
+      "sprint": 3,
+      "priority": "P0",
+      "storyPoints": 5,
+      "dependsOn": [
+        "FGEN-009.02",
+        "FGEN-007.01"
+      ],
+      "title": "Bootstrap roles, identity & tenant tables",
+      "userStory": "Là developer, tôi muốn migration có schema bảo vệ ngay từ đầu.",
+      "technicalTasks": [
+        "Migrations 000–003: fgen/fgen_internal, owner/migrator/runtime, account/session/clan, branch/person/dates/membership/invite",
+        "Explicit revoke default/public/Data API; no exposure before policy"
+      ],
+      "acceptanceCriteria": [
+        "Clean dev DB migrate reproducibly; composite FK branch/person, unique subject/slug; runtime non-owner non-BYPASSRLS",
+        "No production run"
+      ],
+      "verification": [
+        "DB-01/04/05/15 migration CI"
+      ],
+      "openApiOperationIds": [],
+      "decisionGate": null,
+      "type": "implementation",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-010.02",
+      "package": "FGEN-010",
+      "epic": "E4",
+      "sprint": 3,
+      "priority": "P0",
+      "storyPoints": 5,
+      "dependsOn": [
+        "FGEN-010.01",
+        "FGEN-005.01"
+      ],
+      "title": "Genealogy/events/media/import schema",
+      "userStory": "Là developer, tôi muốn DB canonical có constraints và audit.",
+      "technicalTasks": [
+        "Migrations 004–006, pair FK, union count/deferred validation, events/media/import/dedup/audit",
+        "Add checks/indexes per physical spec; no invalid cross references"
+      ],
+      "acceptanceCriteria": [
+        "FK cross-tenant fail; bad union/invalid refs fail, no cascade person history",
+        "revision/data/graph fields and indexes exist"
+      ],
+      "verification": [
+        "DB-01/08/10/12, transaction tests"
+      ],
+      "openApiOperationIds": [],
+      "decisionGate": null,
+      "type": "implementation",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-010.03",
+      "package": "FGEN-010",
+      "epic": "E4",
+      "sprint": 3,
+      "priority": "P0",
+      "storyPoints": 8,
+      "dependsOn": [
+        "FGEN-010.02"
+      ],
+      "title": "RLS and trusted transaction context",
+      "userStory": "Là thành viên, tôi muốn họ khác không đọc hoặc ghi dữ liệu của tôi.",
+      "technicalTasks": [
+        "Migrations 007–008, RLS USING/WITH CHECK, runtime least privilege, restricted helpers and actor-only commands",
+        "Transaction-local context, pooling reset, disable domain Data API"
+      ],
+      "acceptanceCriteria": [
+        "Anon/nonmember/viewer mutation/cross-tenant denied, missing context fail closed",
+        "helper recursion avoided; no owner/service-role domain CRUD; rollback/pool reuse proven"
+      ],
+      "verification": [
+        "DB-02/03/09/15; DB integration"
+      ],
+      "openApiOperationIds": [],
+      "decisionGate": null,
+      "type": "implementation",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-010.04",
+      "package": "FGEN-010",
+      "epic": "E4",
+      "sprint": 3,
+      "priority": "P0",
+      "storyPoints": 3,
+      "dependsOn": [
+        "FGEN-010.03"
+      ],
+      "title": "Synthetic tenants & migration CI",
+      "userStory": "Là QA, tôi muốn kiểm thử tenant isolation tái lập.",
+      "technicalTasks": [
+        "Migration 009 dev only; two clans + admin/viewer/dual roles, source fixtures",
+        "CI SQL test, no prod seed autoload"
+      ],
+      "acceptanceCriteria": [
+        "All migrations and isolation negative tests pass in ephemeral staging; no real names/PII",
+        "fixture restore parity"
+      ],
+      "verification": [
+        "DB-01/02/03/08/15; CI"
+      ],
+      "openApiOperationIds": [],
+      "decisionGate": null,
+      "type": "implementation",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-011.01",
+      "package": "FGEN-011",
+      "epic": "E5",
+      "sprint": 4,
+      "priority": "P0",
+      "storyPoints": 5,
+      "dependsOn": [
+        "FGEN-010.04",
+        "FGEN-008.03"
+      ],
+      "title": "BFF foundation & API middleware",
+      "userStory": "Là developer, tôi muốn các route dùng cùng trust boundary.",
+      "technicalTasks": [
+        "Node/TS same-origin REST, validation, error envelope, request IDs, authz middleware, transaction context, rate/CSRF/Origin middleware",
+        "Implement revision/idempotency helpers"
+      ],
+      "acceptanceCriteria": [
+        "No raw error/log PII, unknown fields reject; missing/stale revisions mapped; default deny",
+        "Contract test middleware"
+      ],
+      "verification": [
+        "API-01/03/05/08/14"
+      ],
+      "openApiOperationIds": [],
+      "decisionGate": null,
+      "type": "implementation",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-011.02",
+      "package": "FGEN-011",
+      "epic": "E5",
+      "sprint": 4,
+      "priority": "P0",
+      "storyPoints": 5,
+      "dependsOn": [
+        "FGEN-011.01"
+      ],
+      "title": "Email OTP & session lifecycle",
+      "userStory": "Là người thân, tôi muốn đăng nhập không cần password.",
+      "technicalTasks": [
+        "OTP request/verify via provider, templates, encrypted server session, cookie flags, refresh lock, logout; GET me",
+        "Rate limits and uniform errors"
+      ],
+      "acceptanceCriteria": [
+        "Leading-zero code string; OTP expiry/failure throttling; verified subject unique; disabled user denied",
+        "No provider tokens in browser, CSRF/Origin checks"
+      ],
+      "verification": [
+        "API-02/03, DB-05"
+      ],
+      "openApiOperationIds": [
+        "requestOtp",
+        "verifyOtp",
+        "logout",
+        "getMe"
+      ],
+      "decisionGate": "SMTP/OTP/session TTL and abuse policy approved",
+      "type": "implementation",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-011.03",
+      "package": "FGEN-011",
+      "epic": "E5",
+      "sprint": 4,
+      "priority": "P0",
+      "storyPoints": 5,
+      "dependsOn": [
+        "FGEN-011.02"
+      ],
+      "title": "Self-service clan & settings read",
+      "userStory": "Là admin mới, tôi muốn tự tạo gia tộc riêng tư.",
+      "technicalTasks": [
+        "Actor-only create transaction: quota lock, slug uniqueness, first admin, audit/dedup; list own clans and get clan",
+        "Onboarding/switcher UI, empty state"
+      ],
+      "acceptanceCriteria": [
+        "Concurrent same slug one clan/admin; retry same key no duplicate; viewer A admin B; no auto join",
+        "Empty tree private, route scope server-enforced"
+      ],
+      "verification": [
+        "DB-04/05, API-04/05"
+      ],
+      "openApiOperationIds": [
+        "listClans",
+        "createClan",
+        "getClan"
+      ],
+      "decisionGate": "Owner approves quota/slug/onboarding defaults",
+      "type": "implementation",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-011.04",
+      "package": "FGEN-011",
+      "epic": "E5",
+      "sprint": 4,
+      "priority": "P0",
+      "storyPoints": 5,
+      "dependsOn": [
+        "FGEN-011.03"
+      ],
+      "title": "Invitation, accept + revoke",
+      "userStory": "Là admin, tôi muốn mời và thu hồi người thân an toàn.",
+      "technicalTasks": [
+        "Invite viewer role fixed; digest/expiry/email match, resend revoke, named accept command; list/revoke membership",
+        "Email delivery state truthful, audit; invite UX"
+      ],
+      "acceptanceCriteria": [
+        "Expired/wrong-email/replay denied; active same actor retry safe; revoked cannot rejoin stale invite; admin not downgraded",
+        "Revoke effective next request; last admin guarded"
+      ],
+      "verification": [
+        "DB-06/07, API-06"
+      ],
+      "openApiOperationIds": [
+        "listInvitations",
+        "inviteViewer",
+        "acceptInvitation",
+        "revokeInvitation",
+        "listMemberships",
+        "revokeMembership"
+      ],
+      "decisionGate": null,
+      "type": "implementation",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-012.01",
+      "package": "FGEN-012",
+      "epic": "E6",
+      "sprint": 5,
+      "priority": "P0",
+      "storyPoints": 5,
+      "dependsOn": [
+        "FGEN-011.03",
+        "FGEN-008.02"
+      ],
+      "title": "Clan/branch API & configuration UI",
+      "userStory": "Là admin, tôi muốn cấu hình tên và chi họ.",
+      "technicalTasks": [
+        "Implement get/list/create/patch branch, clan PATCH with policy config",
+        "Revision checks, branch cycle, scoped UI"
+      ],
+      "acceptanceCriteria": [
+        "Viewer cannot mutate or see hidden branches; branch self/cycle rejected",
+        "Config update preserves IDs and dataRevision/graph as relevant"
+      ],
+      "verification": [
+        "DB-01/08, API-05/08"
+      ],
+      "openApiOperationIds": [
+        "updateClan",
+        "listBranches",
+        "createBranch",
+        "getBranch",
+        "updateBranch"
+      ],
+      "decisionGate": null,
+      "type": "implementation",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-012.02",
+      "package": "FGEN-012",
+      "epic": "E6",
+      "sprint": 5,
+      "priority": "P0",
+      "storyPoints": 5,
+      "dependsOn": [
+        "FGEN-012.01",
+        "FGEN-011.01"
+      ],
+      "title": "Person CRUD/read projection & archive",
+      "userStory": "Là admin, tôi muốn quản lý hồ sơ đúng quyền.",
+      "technicalTasks": [
+        "Create/patch/list/detail DTO admin/viewer, dates/private fields, archive preview+confirm",
+        "Revision checks, search normalize, audit"
+      ],
+      "acceptanceCriteria": [
+        "Invalid refs/dates rejected; no private fields viewer; archive retains edges/history and stale preview rejected",
+        "ID/generation preserved, no hard delete"
+      ],
+      "verification": [
+        "API-01/07/08/09/12/13, DB-09"
+      ],
+      "openApiOperationIds": [
+        "listPeople",
+        "createPerson",
+        "getPerson",
+        "updatePerson",
+        "getArchiveImpact",
+        "archivePerson"
+      ],
+      "decisionGate": null,
+      "type": "implementation",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-012.03",
+      "package": "FGEN-012",
+      "epic": "E6",
+      "sprint": 5,
+      "priority": "P0",
+      "storyPoints": 5,
+      "dependsOn": [
+        "FGEN-012.02",
+        "FGEN-010.02"
+      ],
+      "title": "Parentage and union commands",
+      "userStory": "Là admin, tôi muốn chỉnh quan hệ chính xác.",
+      "technicalTasks": [
+        "Create/get/patch/delete edge, create/get/patch union; graph locks/revisions, explicit parent confirmation",
+        "Canonical partner semantics & history"
+      ],
+      "acceptanceCriteria": [
+        "Concurrent inverse edges cannot commit both; self/dangling/cross-tenant invalid; exactly two distinct partners",
+        "No implicit parent inference, no union hard delete"
+      ],
+      "verification": [
+        "DB-01/08, API-07/08"
+      ],
+      "openApiOperationIds": [
+        "getParentage",
+        "createParentage",
+        "updateParentage",
+        "deleteParentage",
+        "getUnion",
+        "createUnion",
+        "updateUnion"
+      ],
+      "decisionGate": null,
+      "type": "implementation",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-012.04",
+      "package": "FGEN-012",
+      "epic": "E6",
+      "sprint": 5,
+      "priority": "P0",
+      "storyPoints": 5,
+      "dependsOn": [
+        "FGEN-012.03"
+      ],
+      "title": "Graph & lineage API projection",
+      "userStory": "Là người thân, tôi muốn tra tổ tiên/hậu duệ kể cả phả hệ phức tạp.",
+      "technicalTasks": [
+        "GET graph/lineage typed edge/node, root/branch/generation/depth/maxNodes bounds, filter visible nodes first",
+        "Stable projection, truncation flag, no hidden endpoint IDs"
+      ],
+      "acceptanceCriteria": [
+        "Disconnected/multi-spouse/step cases and visible edges correct; caps return narrow_scope",
+        "A→B ID denied, no hidden count or edge leak"
+      ],
+      "verification": [
+        "GRAPH-04, DB-08/09/14, API-07/12/13"
+      ],
+      "openApiOperationIds": [
+        "getGraph",
+        "getLineage"
+      ],
+      "decisionGate": null,
+      "type": "implementation",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-012.05",
+      "package": "FGEN-012",
+      "epic": "E6",
+      "sprint": 5,
+      "priority": "P1",
+      "storyPoints": 5,
+      "dependsOn": [
+        "FGEN-012.04",
+        "FGEN-008.02",
+        "FGEN-002.03",
+        "FGEN-006.01"
+      ],
+      "title": "Existing admin UI on HTTP features",
+      "userStory": "Là admin, tôi muốn giữ giao diện đang quen khi dùng cloud.",
+      "technicalTasks": [
+        "Adapt App, MemberForm/Drawer/List/FamilyTreeCanvas to HTTP canonical VM",
+        "Pending/save/error/conflict/refetch UI, preserve dark/zoom/print baseline"
+      ],
+      "acceptanceCriteria": [
+        "Admin can create/edit/relationship/archive with correct feedback; viewer no edit controls",
+        "Regression smoke and no uncontrolled direct local mutation"
+      ],
+      "verification": [
+        "E2E admin flow + baseline screenshot comparison"
+      ],
+      "openApiOperationIds": [],
+      "decisionGate": null,
+      "type": "implementation",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-014.01",
+      "package": "FGEN-014",
+      "epic": "E8",
+      "sprint": 6,
+      "priority": "P0",
+      "storyPoints": 3,
+      "dependsOn": [
+        "FGEN-012.04",
+        "FGEN-011.04"
+      ],
+      "title": "Visibility policy decision & enforcement",
+      "userStory": "Là người sống trong gia phả, tôi muốn thông tin riêng tư không tự mở.",
+      "technicalTasks": [
+        "Owner reviews fields (date/year/address/photo/notes/life/status/print), default deny",
+        "Role DTO, all search/filter/graph/event/media/print surfaces, cache invalidation"
+      ],
+      "acceptanceCriteria": [
+        "Approved visibility matrix enforced server-side, not CSS",
+        "No raw date/private notes/count/snippet/hidden ids; revoke clears access"
+      ],
+      "verification": [
+        "DB-09/API-12 negative tests"
+      ],
+      "openApiOperationIds": [],
+      "decisionGate": "Owner xác nhận chính sách visibility/in/ảnh; unresolved fields remain private",
+      "type": "implementation",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-014.02",
+      "package": "FGEN-014",
+      "epic": "E8",
+      "sprint": 6,
+      "priority": "P1",
+      "storyPoints": 5,
+      "dependsOn": [
+        "FGEN-014.01",
+        "FGEN-012.05"
+      ],
+      "title": "Family Viewer portal & mobile",
+      "userStory": "Là người thân lớn tuổi, tôi muốn tra cứu dễ trên điện thoại.",
+      "technicalTasks": [
+        "Read-only home/list/drawer/tree + tenant switch; q accent folding incl đ; empty/denied states",
+        "Keyboard focus/semantic buttons, tap targets, contrast, responsive widths"
+      ],
+      "acceptanceCriteria": [
+        "Viewer complete invited search→profile→lineage on phone; no mutations; switch cache isolation",
+        "320/375/768/1440 screen checks; no hover-only controls"
+      ],
+      "verification": [
+        "API-12/13, E2E mobile keyboard desktop"
+      ],
+      "openApiOperationIds": [],
+      "decisionGate": null,
+      "type": "implementation",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-013.01",
+      "package": "FGEN-013",
+      "epic": "E7",
+      "sprint": 6,
+      "priority": "P0",
+      "storyPoints": 5,
+      "dependsOn": [
+        "FGEN-012.02",
+        "FGEN-010.04",
+        "FGEN-014.01"
+      ],
+      "title": "Private media pipeline API",
+      "userStory": "Là admin, tôi muốn tải ảnh an toàn và chỉ người được phép xem.",
+      "technicalTasks": [
+        "Upload validated raster bytes, size/pixel caps, strip EXIF, private storage pending→ready, scope proxy",
+        "metadata/visibility/attach/detach, orphan cleanup; one avatar"
+      ],
+      "acceptanceCriteria": [
+        "Wrong bytes/oversized/SVG/remote URL rejected; BFF checks each stream; no public URL",
+        "Failure cleanup, cross-tenant/revoked denied; attach/detach keeps refs"
+      ],
+      "verification": [
+        "DB-11, API-10/12"
+      ],
+      "openApiOperationIds": [
+        "uploadMedia",
+        "getMediaContent",
+        "getMedia",
+        "updateMediaVisibility",
+        "attachMedia",
+        "detachMedia"
+      ],
+      "decisionGate": null,
+      "type": "implementation",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-013.02",
+      "package": "FGEN-013",
+      "epic": "E7",
+      "sprint": 6,
+      "priority": "P0",
+      "storyPoints": 5,
+      "dependsOn": [
+        "FGEN-013.01",
+        "FGEN-008.01"
+      ],
+      "title": "Import dry-run and atomic commit API",
+      "userStory": "Là admin, tôi muốn chuyển dữ liệu cũ mà không mất quan hệ.",
+      "technicalTasks": [
+        "Preview legacy/canonical manifest, private input TTL, safe issues/ID map; commit lock dataRevision, empty target default, idempotency",
+        "Stage legacy embedded media; do not auto upload browser"
+      ],
+      "acceptanceCriteria": [
+        "Malformed/invalid no domain writes; stale import after unrelated event rejected; mapping count/edge parity, missing media blocks",
+        "Atomic DB/audit; object stage separately with cleanup"
+      ],
+      "verification": [
+        "DB-10, API-11"
+      ],
+      "openApiOperationIds": [
+        "previewImport",
+        "getImportJob",
+        "commitImport"
+      ],
+      "decisionGate": null,
+      "type": "implementation",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-013.03",
+      "package": "FGEN-013",
+      "epic": "E7",
+      "sprint": 7,
+      "priority": "P0",
+      "storyPoints": 5,
+      "dependsOn": [
+        "FGEN-013.02",
+        "FGEN-013.01"
+      ],
+      "title": "Portable manifest and binary recovery design",
+      "userStory": "Là admin, tôi muốn backup thật sự khôi phục được cả ảnh.",
+      "technicalTasks": [
+        "Export typed fgen.backup.v1 no auth/secret; explicit access/audit",
+        "Design & review separate authorized binary bundle recovery with checksums/TTL/limits; update OpenAPI before new endpoints"
+      ],
+      "acceptanceCriteria": [
+        "Manifest reflects domain history; no viewer export; no claim manifest includes bytes",
+        "Owner reviews full binary recovery contract, failure and rollback"
+      ],
+      "verification": [
+        "DB-13/API-11/14; schema and privacy tests"
+      ],
+      "openApiOperationIds": [
+        "exportBackup"
+      ],
+      "decisionGate": "Approve portable binary workflow/API addition; cannot release media-bearing beta without restore",
+      "type": "implementation",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-013.04",
+      "package": "FGEN-013",
+      "epic": "E7",
+      "sprint": 7,
+      "priority": "P0",
+      "storyPoints": 5,
+      "dependsOn": [
+        "FGEN-013.03"
+      ],
+      "title": "Binary restore & recovery drill",
+      "userStory": "Là admin, tôi muốn dữ liệu và ảnh phục hồi đúng.",
+      "technicalTasks": [
+        "Implement approved recovery path; verify checksum/object access and import mapping; staging backup DB+objects and restore",
+        "Document RPO/RTO actual measured"
+      ],
+      "acceptanceCriteria": [
+        "Staging restore returns rows, edge IDs, object checksums and correct roles; media missing fails safely",
+        "No stale local rollback after server writes"
+      ],
+      "verification": [
+        "DB-13, API-11/14; restore drill"
+      ],
+      "openApiOperationIds": [],
+      "decisionGate": null,
+      "type": "implementation",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-015.01",
+      "package": "FGEN-015",
+      "epic": "E8",
+      "sprint": 7,
+      "priority": "P0",
+      "storyPoints": 3,
+      "dependsOn": [
+        "FGEN-012.02"
+      ],
+      "title": "Calendar policy & verified fixtures",
+      "userStory": "Là gia tộc, tôi muốn ngày giỗ không bị suy đoán sai.",
+      "technicalTasks": [
+        "Owner decide Vietnam calendar leap/day30/Tết/annual rule; choose library & trusted fixtures",
+        "Unknown/partial dates remain unknown; canonical linked memorial rule"
+      ],
+      "acceptanceCriteria": [
+        "Document approved rules + fixture references; unresolved schedule returns null, no 1/1 fake",
+        "No unsupported exact conversions"
+      ],
+      "verification": [
+        "DB-12/API-09, calendar fixture review"
+      ],
+      "openApiOperationIds": [],
+      "decisionGate": "ADR-009 calendar rules, source fixtures and anniversary uniqueness",
+      "type": "decision",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-015.02",
+      "package": "FGEN-015",
+      "epic": "E8",
+      "sprint": 7,
+      "priority": "P1",
+      "storyPoints": 5,
+      "dependsOn": [
+        "FGEN-015.01",
+        "FGEN-012.02",
+        "FGEN-014.01"
+      ],
+      "title": "Events/calendar endpoints and UI",
+      "userStory": "Là người thân, tôi muốn xem ngày giỗ sắp tới đúng.",
+      "technicalTasks": [
+        "Get/list/create/patch archive event, nextOccurrence derived date-only VN timezone; edit and sorted upcoming, unknown status",
+        "Role visibility and query filters"
+      ],
+      "acceptanceCriteria": [
+        "Verified fixtures pass around leap/Tết/year, upcoming from date now; unknown stays null",
+        "Admin edit rev, viewer sees permitted events only"
+      ],
+      "verification": [
+        "CAL-01/02/03, DB-12/API-09"
+      ],
+      "openApiOperationIds": [
+        "listEvents",
+        "createEvent",
+        "getEvent",
+        "updateEvent"
+      ],
+      "decisionGate": null,
+      "type": "implementation",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-015.03",
+      "package": "FGEN-015",
+      "epic": "E8",
+      "sprint": 7,
+      "priority": "P1",
+      "storyPoints": 3,
+      "dependsOn": [
+        "FGEN-015.02",
+        "FGEN-014.02"
+      ],
+      "title": "Print & accessible family experience",
+      "userStory": "Là người thân, tôi muốn in cây được phép xem và đọc dễ.",
+      "technicalTasks": [
+        "A4 landscape print preview, legend/readable labels, honor visibility & scope; keyboard controls and reduced-motion audit"
+      ],
+      "acceptanceCriteria": [
+        "Print output no private fields, no clipped labels on representative tree; mobile/desktop keyboard complete tasks",
+        "If viewer print not approved restrict by role"
+      ],
+      "verification": [
+        "Print regression screenshots and accessibility smoke"
+      ],
+      "openApiOperationIds": [],
+      "decisionGate": null,
+      "type": "implementation",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-016.01",
+      "package": "FGEN-016",
+      "epic": "E9",
+      "sprint": 8,
+      "priority": "P0",
+      "storyPoints": 5,
+      "dependsOn": [
+        "FGEN-011.04",
+        "FGEN-012.05",
+        "FGEN-013.04",
+        "FGEN-014.02",
+        "FGEN-015.03"
+      ],
+      "title": "Integrated security and contract release gate",
+      "userStory": "Là owner, tôi muốn chứng minh quyền bảo mật trước dữ liệu thật.",
+      "technicalTasks": [
+        "Execute DB-01..15 + API-01..14 trace matrix, fuzz malformed payload, race, no raw secret, dependency/secret scan",
+        "Verify actual OAS and every endpoint incl negative rights"
+      ],
+      "acceptanceCriteria": [
+        "All critical authorization/data loss/security failures fixed; all required endpoints tested with two tenants",
+        "Report results, no false pass if blocked"
+      ],
+      "verification": [
+        "CI integration/e2e/security evidence, regression"
+      ],
+      "openApiOperationIds": [],
+      "decisionGate": null,
+      "type": "implementation",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-016.02",
+      "package": "FGEN-016",
+      "epic": "E9",
+      "sprint": 8,
+      "priority": "P1",
+      "storyPoints": 3,
+      "dependsOn": [
+        "FGEN-012.05",
+        "FGEN-014.02",
+        "FGEN-015.02"
+      ],
+      "title": "Performance & usability benchmark",
+      "userStory": "Là viewer, tôi muốn cây đủ nhanh trên thiết bị phổ thông.",
+      "technicalTasks": [
+        "Synthetic 38/100/500/1000 nodes, mobile and desktop, cold/warm; record query/render memory, target proposals evaluated",
+        "User task tests create/invite/search/lineage"
+      ],
+      "acceptanceCriteria": [
+        "Measured metrics with test environment and explicit limitations; no fabrication; owner accepts target or remediation",
+        "No silent node loss/truncation"
+      ],
+      "verification": [
+        "DB-14, API-13; benchmark report"
+      ],
+      "openApiOperationIds": [],
+      "decisionGate": null,
+      "type": "implementation",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-016.03",
+      "package": "FGEN-016",
+      "epic": "E9",
+      "sprint": 8,
+      "priority": "P0",
+      "storyPoints": 5,
+      "dependsOn": [
+        "FGEN-016.01",
+        "FGEN-016.02",
+        "FGEN-001.01"
+      ],
+      "title": "Beta readiness and approved deployment runbook",
+      "userStory": "Là owner, tôi muốn phát hành có thể rollback và hỗ trợ người thân.",
+      "technicalTasks": [
+        "Staging/prod separate secrets, backup/restore evidence, monitoring/redacted logs, legal/privacy review as appropriate, UAT, rollback and migration runbook",
+        "Release checklist, incident contacts, cost/plan approval"
+      ],
+      "acceptanceCriteria": [
+        "No P0 blocker; owner accepts visibility/calendar/media policy, QA/restore/ops gate",
+        "Explicit owner approve deployment; no auto production or paid resources"
+      ],
+      "verification": [
+        "UAT admin invite/viewer, revoke, restore rehearsal, cutover and rollback dry-run"
+      ],
+      "openApiOperationIds": [],
+      "decisionGate": "Owner signoff production environment, spend, rollout, data policy",
+      "type": "release",
+      "status": "planned"
+    },
+    {
+      "id": "FGEN-016.04",
+      "package": "FGEN-016",
+      "epic": "E9",
+      "sprint": 8,
+      "priority": "P2",
+      "storyPoints": 2,
+      "dependsOn": [
+        "FGEN-016.01"
+      ],
+      "title": "Optional audit metadata endpoint",
+      "userStory": "Là admin, tôi muốn xem lịch sử thao tác không lộ nội dung riêng tư.",
+      "technicalTasks": [
+        "List audit metadata with cursor, admin-only, no old/new raw values; docs"
+      ],
+      "acceptanceCriteria": [
+        "API admin scope and paging valid; viewer denied, no raw PII",
+        "Optional not beta blocker unless owner requests"
+      ],
+      "verification": [
+        "API-05/12/13"
+      ],
+      "openApiOperationIds": [
+        "listAudit"
+      ],
+      "decisionGate": null,
+      "type": "implementation",
+      "status": "planned"
+    }
+  ],
+  "optionalPostMvp": [
+    "Billing/subscription",
+    "Public tree / guest access",
+    "Collaborative edit/review workflow",
+    "GEDCOM advanced import/export",
+    "Native mobile",
+    "AI/OCR",
+    "Cross-clan graph linking",
+    "Automatic multi-channel notifications"
+  ]
+}

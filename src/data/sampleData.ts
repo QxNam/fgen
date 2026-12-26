@@ -5,13 +5,28 @@
 
 import { FamilyMember, ClanConfig, FamilyEvent } from '../types';
 
+// Keep the existing storage version so this refactor does not reset data.
+export const DEMO_DATA_VERSION = 'quach_huu_18_24_v2';
+
 export const INITIAL_CLAN_CONFIG: ClanConfig = {
   clanName: "Quách Hữu",
   patriarchName: "Truyền thừa từ Cụ Quách Hữu Sừng",
   ancestorOrigin: "Từ Đường Dòng Họ Quách Hữu",
   hallOfFameTitle: "Gia Phả Dòng Họ Quách Hữu",
+  memberDefaults: { lastName: "Quách", middleName: "Hữu", branch: "Dòng chính", initialGeneration: 18 },
+  defaultEventLocation: "Từ Đường Dòng Họ Quách Hữu",
   historySummary: "Gia phả dòng họ Quách Hữu lưu giữ phả hệ từ Cụ Tổ Đời thứ 18 Quách Hữu Sừng và Cụ Bà Nguyễn Thị Kha truyền nối qua các thế hệ đến Đời thứ 24, giúp con cháu ghi nhớ cội nguồn, tôn ti trật tự và gắn kết tình thân dòng tộc."
 };
+
+export function restoreLegacyDemoDefaults(config: ClanConfig): ClanConfig {
+  const keys = ['clanName', 'patriarchName', 'ancestorOrigin', 'hallOfFameTitle', 'historySummary'] as const;
+  if (config.memberDefaults !== undefined || !keys.every(key => config[key] === INITIAL_CLAN_CONFIG[key])) return config;
+  return {
+    ...config,
+    memberDefaults: { ...INITIAL_CLAN_CONFIG.memberDefaults },
+    defaultEventLocation: config.defaultEventLocation ?? INITIAL_CLAN_CONFIG.defaultEventLocation,
+  };
+}
 
 export const INITIAL_MEMBERS: FamilyMember[] = [
   // --- ĐỜI THỨ 18 ---

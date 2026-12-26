@@ -6,12 +6,14 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   ChildRelationType,
+  ClanConfig,
   FamilyMember,
   Gender,
   MarriageStatus,
   MemberPhoto,
   SpouseRelation
 } from '../types';
+import { formatMemberFullName, getMemberFormDefaults } from '../utils/clanDefaults';
 import { compressImageFile, isSafeImageUrl } from '../utils/image';
 import { getNormalizedSpouseRelations, getResolvedSpouses } from '../utils/family';
 import {
@@ -34,6 +36,7 @@ import {
 } from 'lucide-react';
 
 interface MemberFormModalProps {
+  config: ClanConfig;
   member: FamilyMember | null; // Nếu null là Thêm mới, khác null là Sửa thông tin
   allMembers: FamilyMember[];
   onClose: () => void;
@@ -45,6 +48,7 @@ interface MemberFormModalProps {
 }
 
 export default function MemberFormModal({
+  config,
   member,
   allMembers,
   onClose,
@@ -52,15 +56,16 @@ export default function MemberFormModal({
   defaultParentId,
   defaultRelationType
 }: MemberFormModalProps) {
+  const defaults = getMemberFormDefaults(config, allMembers, defaultRelationType);
   // Biến giữ trạng thái form
-  const [lastName, setLastName] = useState<string>('Quách');
-  const [middleName, setMiddleName] = useState<string>('Hữu');
+  const [lastName, setLastName] = useState<string>(defaults.lastName);
+  const [middleName, setMiddleName] = useState<string>(defaults.middleName);
   const [firstName, setFirstName] = useState<string>('');
   const [gender, setGender] = useState<Gender>('Nam');
   
   // Xác định đời thế hệ tự động nếu có Cha/Mẹ
-  const [generation, setGeneration] = useState<number>(24);
-  const [branch, setBranch] = useState<string>('Dòng chính');
+  const [generation, setGeneration] = useState<number>(defaults.generation);
+  const [branch, setBranch] = useState<string>(defaults.branch);
 
   const [birthDate, setBirthDate] = useState<string>('');
   const [birthDateLunar, setBirthDateLunar] = useState<string>('');
@@ -165,12 +170,12 @@ export default function MemberFormModal({
       setImageError(null);
     } else {
       // Thêm mới thành viên
-      setLastName('Quách');
-      setMiddleName('Hữu');
+      setLastName(defaults.lastName);
+      setMiddleName(defaults.middleName);
       setFirstName('');
       setGender('Nam');
-      setGeneration(allMembers.length > 0 ? Math.max(...allMembers.map(m => m.generation)) : 18);
-      setBranch('Dòng chính');
+      setGeneration(defaults.generation);
+      setBranch(defaults.branch);
       setBirthDate('');
       setBirthDateLunar('');
       setIsDeceased(false);
@@ -224,7 +229,7 @@ export default function MemberFormModal({
         }
       }
     }
-  }, [member, defaultParentId, defaultRelationType, allMembers]);
+  }, [member, defaultParentId, defaultRelationType, allMembers, config]);
 
   // Tự động suy luận thế hệ khi thay đổi Cha/Mẹ trên form thêm mới
   const handleFatherChange = (id: string) => {
@@ -384,7 +389,7 @@ export default function MemberFormModal({
     e.preventDefault();
     if (!firstName.trim()) return;
 
-    const computedFullName = `${lastName.trim()} ${middleName.trim()} ${firstName.trim()}`.replace(/\s+/g, ' ');
+    const computedFullName = formatMemberFullName(lastName, middleName, firstName);
     const sanitizedPhotos = photos
       .filter(p => isSafeImageUrl(p.url))
       .map(p => ({
@@ -765,7 +770,7 @@ export default function MemberFormModal({
                         type="text"
                         value={burialPlace}
                         onChange={(e) => setBurialPlace(e.target.value)}
-                        placeholder="Ví dụ: Phổ hệ nghĩa trang chi tộc Đồi Phượng Hoàng, xã Xuân Trường..."
+                        placeholder="Ví dụ: Nghĩa trang, địa chỉ mộ phần..."
                         className="w-full pl-8 pr-3 py-2 text-xs rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-stone-800"
                       />
                     </div>

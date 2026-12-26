@@ -1,0 +1,43 @@
+name: FGEN CI
+
+on:
+  pull_request:
+    branches: [main, development]
+  push:
+    branches: [main, development]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24.24.0'
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Match baseline npm
+        run: npm install --global npm@11.21.3 --no-audit --no-fund
+      - name: Runtime inventory
+        run: |
+          node --version
+          npm --version
+      - name: Clean install
+        run: npm ci
+      - name: Secret check
+        run: npm run check:secrets
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Unit and fixture smoke tests
+        run: npm test
+      - name: Production build
+        run: npm run build

@@ -4,11 +4,13 @@
  */
 
 import React, { useState, useMemo } from 'react';
-import { FamilyEvent, FamilyMember } from '../types';
+import { ClanConfig, FamilyEvent, FamilyMember } from '../types';
+import { getEventLocation } from '../utils/clanDefaults';
 import { formatLunarDayText } from '../utils/lunar';
 import { Calendar, MapPin, User, Clock, AlertTriangle, MessageSquare, Plus, Trash2 } from 'lucide-react';
 
 interface EventsListProps {
+  config: ClanConfig;
   events: FamilyEvent[];
   members: FamilyMember[];
   onSelectMember: (id: string) => void;
@@ -17,6 +19,7 @@ interface EventsListProps {
 }
 
 export default function EventsList({
+  config,
   events,
   members,
   onSelectMember,
@@ -84,7 +87,7 @@ export default function EventsList({
       lunarMonth: newLunarMonth,
       lunarDay: newLunarDay,
       description: newDesc,
-      location: newLocation || "Từ Đường Dòng Họ Quách Hữu",
+      location: getEventLocation(config, newLocation),
       memberId: computedMemberId
     };
 
@@ -266,7 +269,7 @@ export default function EventsList({
               <label className="block text-[10px] text-stone-500 font-bold uppercase mb-1">Nơi tổ chức</label>
               <input
                 type="text"
-                placeholder="Ví dụ: Nhà thờ tổ Tổ Đường Nam Định"
+                placeholder={getEventLocation(config) || "Nhập nơi tổ chức (tùy chọn)"}
                 value={newLocation}
                 onChange={(e) => setNewLocation(e.target.value)}
                 className="w-full p-2 text-xs rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900"

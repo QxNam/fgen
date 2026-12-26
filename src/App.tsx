@@ -5,7 +5,7 @@
 
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { FamilyMember, FamilyEvent, ClanConfig, SpouseRelation } from './types';
-import { INITIAL_MEMBERS, INITIAL_EVENTS, INITIAL_CLAN_CONFIG } from './data/sampleData';
+import { INITIAL_MEMBERS, INITIAL_EVENTS, INITIAL_CLAN_CONFIG, DEMO_DATA_VERSION, restoreLegacyDemoDefaults } from './data/sampleData';
 import FamilyTreeCanvas from './components/FamilyTreeCanvas';
 import MemberDrawer from './components/MemberDrawer';
 import MemberList from './components/MemberList';
@@ -36,7 +36,7 @@ export default function App() {
   // Navigation tabs: 'home' | 'tree' | 'list' | 'events' | 'settings'
   const [activeTab, setActiveTab] = useState<'home' | 'tree' | 'list' | 'events' | 'settings'>('home');
   
-  const DATA_VERSION = 'quach_huu_18_24_v2';
+  const DATA_VERSION = DEMO_DATA_VERSION;
 
   // Toàn bộ trạng thái dữ liệu (Đọc từ LocalStorage nếu cùng phiên bản dữ liệu, không thì lấy mặc định mới)
   const [config, setConfig] = useState<ClanConfig>(() => {
@@ -45,7 +45,7 @@ export default function App() {
       return INITIAL_CLAN_CONFIG;
     }
     const saved = localStorage.getItem('giapha_config');
-    return saved ? JSON.parse(saved) : INITIAL_CLAN_CONFIG;
+    return saved ? restoreLegacyDemoDefaults(JSON.parse(saved)) : INITIAL_CLAN_CONFIG;
   });
 
   const [members, setMembers] = useState<FamilyMember[]>(() => {
@@ -382,7 +382,7 @@ export default function App() {
   const handleImportData = (newMembers: FamilyMember[], newEvents: FamilyEvent[], newConfig: ClanConfig) => {
     setMembers(newMembers);
     setEvents(newEvents);
-    setConfig(newConfig);
+    setConfig(restoreLegacyDemoDefaults(newConfig));
     if (newMembers.length > 0) {
       setSelectedMemberId(newMembers[0].id);
     }
@@ -912,7 +912,7 @@ export default function App() {
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 select-none">
                   <div>
                     <h2 className="text-lg sm:text-xl font-serif font-black text-emerald-950 dark:text-emerald-300">
-                      Sơ Đồ Phả Hệ Tương Tác Cát Tường
+                      Sơ Đồ Phả Hệ Tương Tác
                     </h2>
                     <p className="text-[11px] text-stone-500">
                       Sử dụng chuột trái hoặc ngón tay để kéo, thả, thu nhỏ, phóng to bản đồ phả lục gia đình
@@ -961,6 +961,7 @@ export default function App() {
 
           {activeTab === 'events' && (
             <EventsList
+              config={config}
               events={events}
               members={members}
               onSelectMember={(id) => setSelectedMemberId(id)}
@@ -987,6 +988,7 @@ export default function App() {
         {/* KHAY TRƯỢT CHI TIẾT THÀNH VIÊN (DRAWER CHẠY TRÊN BÌNH DIỆN PHƯƠNG TÂY HOẶC MOBILE DIỆN) */}
         {selectedMemberId && activeSelectedMember && (
           <MemberDrawer
+            config={config}
             member={activeSelectedMember}
             allMembers={members}
             onClose={() => setSelectedMemberId(null)}
@@ -1057,6 +1059,7 @@ export default function App() {
       {/* MODAL BIỂU MẪU NHẬP LIỆU GIA CƯ (ADD OR EDIT DIALOG) */}
       {isFormOpen && (
         <MemberFormModal
+          config={config}
           member={editingMember}
           allMembers={members}
           onClose={() => {
